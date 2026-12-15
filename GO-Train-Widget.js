@@ -61,7 +61,7 @@ async function makeWidget() {
   text(w, "NEXT GO TRAINS", 10, "bold", secondary);
   w.addSpacer(6);
   let refresh = 5;
-  for (const [label, key] of [["Union → Pickering", "eastbound"], ["Pickering → Union", "westbound"]]) {
+  for (const [label, key] of [["Pickering → Union", "westbound"], ["Union → Pickering", "eastbound"]]) {
     text(w, label, 11, "bold", secondary);
     const upcoming = daily ? nextTwo(daily[key], local.minute) : [];
     if (upcoming.length) refresh = Math.min(refresh, minutes(upcoming[0]) - local.minute);
