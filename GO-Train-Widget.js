@@ -58,7 +58,7 @@ async function makeWidget() {
   if (!daily) {
     try { if (fm.fileExists(cache)) daily = forToday(JSON.parse(fm.readString(cache))); } catch (_) {}
   }
-  text(w, "NEXT GO TRAINS", 10, "bold", secondary);
+  text(w, "NEXT GO TRAINS · SCHEDULED", 10, "bold", secondary);
   w.addSpacer(6);
   let refresh = 5;
   for (const [label, key] of [["Pickering → Union", "westbound"], ["Union → Pickering", "eastbound"]]) {
@@ -70,16 +70,16 @@ async function makeWidget() {
   }
   const largeEnough = !config.runsInWidget || ["medium", "large", "extraLarge", "extraLargePortrait"].includes(config.widgetFamily);
   if (largeEnough) {
-    const footer = w.addStack();
-    footer.centerAlignContent();
-    text(footer, "Scheduled · tap for GO", 9, "regular", secondary);
-    footer.addSpacer();
-    const button = footer.addStack();
-    button.setPadding(6, 10, 6, 10);
-    button.cornerRadius = 8;
-    button.backgroundColor = new Color("#284765");
+    const button = w.addStack();
+    button.layoutHorizontally();
+    button.centerAlignContent();
+    button.setPadding(8, 12, 8, 12);
+    button.cornerRadius = 9;
+    button.backgroundColor = new Color("#67E8A5");
     button.url = "shortcuts://run-shortcut?name=" + encodeURIComponent("GO Train Home");
-    text(button, "Text home", 12, "bold", main);
+    button.addSpacer();
+    text(button, "Text home", 14, "bold", new Color("#102235"));
+    button.addSpacer();
   } else {
     text(w, "Scheduled · tap for GO", 8, "regular", secondary);
   }
