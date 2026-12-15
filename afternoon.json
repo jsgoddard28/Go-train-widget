@@ -1,8 +1,14 @@
 {
-  "date": null,
+  "date": "2026-12-14",
   "direction": "afternoon",
-  "departures": [],
-  "status": "Awaiting verified schedule",
+  "departures": [
+    "16:13",
+    "16:28",
+    "16:43",
+    "16:58"
+  ],
+  "status": "TEST ONLY — not real schedule",
   "hasDelay": null,
-  "updated": null
+  "updated": "Test run",
+  "test": true
 }
