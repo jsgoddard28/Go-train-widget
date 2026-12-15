@@ -1,0 +1,14 @@
+{
+  "departureFontSize": 16,
+  "maxDepartures": 3,
+  "background": "#102C23",
+  "textColor": "#FFFFFF",
+  "mutedColor": "#BBD8C6",
+  "routeFontSize": 16,
+  "headerFontSize": 11,
+  "statusFontSize": 11,
+  "updatedFontSize": 10,
+  "padding": 14,
+  "spacing": 6,
+  "refreshMinutes": 15
+}
