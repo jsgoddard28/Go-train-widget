@@ -1,13 +1,8 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "direction": "afternoon",
-  "departures": [
-    "16:13",
-    "16:28",
-    "16:43"
-  ],
-  "status": "TEST ONLY — not real schedule",
+  "departures": [],
+  "status": "Official timetable unavailable; date-specific third-party timetable corroborates 15:50, 16:03, 16:13, but direct official verification and live status unavailable.",
   "hasDelay": null,
-  "updated": "Test run",
-  "test": true
+  "updated": "3:28 PM"
 }
