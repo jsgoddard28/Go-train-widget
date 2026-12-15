@@ -1,8 +1,12 @@
 {
   "date": "2026-12-15",
   "direction": "morning",
-  "departures": [],
-  "status": "Official date-specific timetable unavailable. Triplinx lists 06:26; remaining trips and live delays/cancellations not verified. Holiday changes begin Dec 19.",
+  "departures": [
+    "06:26",
+    "06:41",
+    "06:51"
+  ],
+  "status": "Scheduled departures verified for Dec 15 using Metrolinx Lakeshore East Table 09 and the dated Triplinx stop schedule. Live delays and cancellations not verified.",
   "hasDelay": null,
-  "updated": "6:20 AM"
+  "updated": "6:26 AM"
 }
