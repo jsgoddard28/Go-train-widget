@@ -1,6 +1,5 @@
 // GO Train Widget — replace the contents of your existing Scriptable script.
 const feedURL = "https://raw.githubusercontent.com/jsgoddard28/Go-train-widget/main/schedule.json";
-const goURL = "https://www.gotransit.com/en/see-schedules";
 const textHomeURL = "shortcuts://run-shortcut?name=" + encodeURIComponent("GO Train Home");
 function toronto(now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
@@ -33,7 +32,7 @@ async function makeWidget() {
   const w = new ListWidget();
   w.setPadding(10, 10, 10, 10);
   w.backgroundColor = new Color("#122235");
-  w.url = goURL;
+  w.url = textHomeURL;
   const main = new Color("#FFFFFF"), secondary = new Color("#CBD5E1");
   if (!["Mon", "Tue", "Wed", "Thu"].includes(local.day)) {
     w.addSpacer();
@@ -69,28 +68,11 @@ async function makeWidget() {
     text(w, daily ? (upcoming.map(displayTime).join("  ·  ") || "No more today") : "No verified times", 13, "bold", main);
     w.addSpacer(6);
   }
-  const largeEnough = !config.runsInWidget || ["medium", "large", "extraLarge", "extraLargePortrait"].includes(config.widgetFamily);
-  if (largeEnough) {
-    const button = w.addStack();
-    button.layoutHorizontally();
-    button.centerAlignContent();
-    button.setPadding(8, 12, 8, 12);
-    button.cornerRadius = 9;
-    button.backgroundColor = new Color("#67E8A5");
-    button.url = textHomeURL;
-    button.addSpacer();
-    text(button, "Text home", 14, "bold", new Color("#102235"));
-    button.addSpacer();
-  } else if (config.widgetFamily === "small") {
-    w.url = textHomeURL;
-    text(w, "Tap widget to text home", 10, "bold", new Color("#67E8A5"));
-  } else {
-    text(w, "Scheduled · tap for GO", 8, "regular", secondary);
-  }
+  text(w, "Tap widget to text home", 10, "bold", new Color("#67E8A5"));
   w.refreshAfterDate = new Date(now.getTime() + Math.max(1, refresh) * 60000);
   return w;
 }
 const widget = await makeWidget();
 if (config.runsInWidget) Script.setWidget(widget);
-else await widget.presentMedium();
+else await widget.presentSmall();
 Script.complete();
