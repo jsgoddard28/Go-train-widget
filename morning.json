@@ -1,8 +1,8 @@
 {
-  "date": null,
+  "date": "2026-12-15",
   "direction": "morning",
   "departures": [],
-  "status": "Awaiting verified schedule",
+  "status": "Official date-specific timetable unavailable. Triplinx lists 06:26; remaining trips and live delays/cancellations not verified. Holiday changes begin Dec 19.",
   "hasDelay": null,
-  "updated": null
+  "updated": "6:20 AM"
 }
