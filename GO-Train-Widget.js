@@ -1,6 +1,7 @@
 // GO Train Widget — replace the contents of your existing Scriptable script.
 const feedURL = "https://raw.githubusercontent.com/jsgoddard28/Go-train-widget/main/schedule.json";
 const goURL = "https://www.gotransit.com/en/see-schedules";
+const textHomeURL = "shortcuts://run-shortcut?name=" + encodeURIComponent("GO Train Home");
 function toronto(now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Toronto", year: "numeric", month: "2-digit",
@@ -76,10 +77,13 @@ async function makeWidget() {
     button.setPadding(8, 12, 8, 12);
     button.cornerRadius = 9;
     button.backgroundColor = new Color("#67E8A5");
-    button.url = "shortcuts://run-shortcut?name=" + encodeURIComponent("GO Train Home");
+    button.url = textHomeURL;
     button.addSpacer();
     text(button, "Text home", 14, "bold", new Color("#102235"));
     button.addSpacer();
+  } else if (config.widgetFamily === "small") {
+    w.url = textHomeURL;
+    text(w, "Tap widget to text home", 10, "bold", new Color("#67E8A5"));
   } else {
     text(w, "Scheduled · tap for GO", 8, "regular", secondary);
   }
