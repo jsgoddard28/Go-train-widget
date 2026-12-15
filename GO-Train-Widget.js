@@ -68,11 +68,25 @@ async function makeWidget() {
     text(w, daily ? (upcoming.map(displayTime).join("  ·  ") || "No more today") : "No verified times", 13, "bold", main);
     w.addSpacer(6);
   }
-  text(w, "Scheduled · tap for GO", 8, "regular", secondary);
+  const largeEnough = !config.runsInWidget || ["medium", "large", "extraLarge", "extraLargePortrait"].includes(config.widgetFamily);
+  if (largeEnough) {
+    const footer = w.addStack();
+    footer.centerAlignContent();
+    text(footer, "Scheduled · tap for GO", 9, "regular", secondary);
+    footer.addSpacer();
+    const button = footer.addStack();
+    button.setPadding(6, 10, 6, 10);
+    button.cornerRadius = 8;
+    button.backgroundColor = new Color("#284765");
+    button.url = "shortcuts://run-shortcut?name=" + encodeURIComponent("GO Train Home");
+    text(button, "Text home", 12, "bold", main);
+  } else {
+    text(w, "Scheduled · tap for GO", 8, "regular", secondary);
+  }
   w.refreshAfterDate = new Date(now.getTime() + Math.max(1, refresh) * 60000);
   return w;
 }
 const widget = await makeWidget();
 if (config.runsInWidget) Script.setWidget(widget);
-else await widget.presentSmall();
+else await widget.presentMedium();
 Script.complete();
