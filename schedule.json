@@ -286,7 +286,13 @@
         "23:27"
       ],
       "source": "https://www.gotransit.com/en/see-schedules",
-      "kind": "scheduled"
+      "kind": "scheduled",
+      "audit": {
+        "date": "2026-12-17",
+        "westboundSource": "https://whitelabel.triplinx.ca/en/stop-schedules/28/StopSchedules/pickering-go/17657/lakeshore-east/47/le-union-station-go/2?Date=12%2F17%2F2026&PhysicalId=100140",
+        "eastboundSource": "https://mini.gotrain.cc/mini-schedule-pdfs/Lakeshore_East_Union_to_Pickering_MF.pdf",
+        "note": "The 07:11 scheduled westbound departure was reported at 07:18, and the 07:21 at 07:25. The arrays remain scheduled; live estimates are retrieved separately by the widget."
+      }
     }
   }
 }
